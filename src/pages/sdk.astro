@@ -1,0 +1,14 @@
+---
+import Page from '../layouts/Page.astro';
+import {repo,guide} from '../data';
+---
+<Page title="Development SDK">
+<small>SDK preview / C++17</small>
+<h1>Development SDK</h1>
+<p>Keep gameplay code and assets in your project. Link Crescendo through CMake and use the launcher to create your first project.</p>
+<a class="button" href={repo+'/releases'}>Browse SDK releases →</a>
+<a class="row" href={guide('getting-started')}>Create a project →</a>
+<a class="row" href={guide('SDK_DISTRIBUTION')}>Build and install from source →</a>
+<a class="row" href={guide('runtime')}>Integrate a project session →</a>
+<h2>Connect your CMake project</h2><p>With the installed SDK on your CMake search path, locate the package in CMakeLists.txt.</p><pre><code>find_package(Crescendo CONFIG REQUIRED)</code></pre>
+</Page>

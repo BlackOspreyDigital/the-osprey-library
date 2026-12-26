@@ -1,0 +1,23 @@
+---
+const views=['Blue','Violet','Pearl','Green'];
+---
+<div class="lab block">
+<div>
+<small>Rendering / Prototype archive</small>
+<h2>Material studies</h2>
+<p>Compare four early dragon renders. Watch how the highlights change across the scales and horns.</p>
+<div class="swatches">{views.map((name,i)=><button aria-pressed={i===0} data-src={'/images/bsdf/drag'+(i+1)+(i?'.webp':'.png')}>{name}</button>)}</div>
+</div>
+<img loading="lazy" src="/images/bsdf/drag1.png" alt="Blue dragon material study"/>
+</div>
+<script>
+for(const lab of document.querySelectorAll('.lab')){
+  const image=lab.querySelector('img')!;
+  const choices=lab.querySelectorAll('button');
+  choices.forEach(choice=>choice.onclick=()=>{
+    choices.forEach(b=>b.setAttribute('aria-pressed',String(b===choice)));
+    image.src=choice.dataset.src!;
+    image.alt=choice.textContent+' dragon material study';
+  });
+}
+</script>

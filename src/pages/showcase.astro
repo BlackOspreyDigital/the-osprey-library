@@ -1,0 +1,11 @@
+---
+import Page from '../layouts/Page.astro';
+import Capture from '../components/Capture.astro';
+import {captures} from '../data';
+---
+<Page title="Showcase">
+<small>Capture library</small>
+<h1>Showcase</h1>
+<p>Prototype captures document earlier builds of Crescendo.</p>
+<div class="gallery">{captures.filter(c=>c.poster||c.video).map(c=><Capture {...c} title={(c.prototype?"Prototype · ":"")+c.title}/>)}</div>
+</Page>

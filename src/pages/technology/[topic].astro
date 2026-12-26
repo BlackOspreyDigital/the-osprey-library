@@ -1,0 +1,23 @@
+---
+import Page from '../../layouts/Page.astro';
+import {systems,topics,guide} from '../../data';
+import Materials from '../../components/Materials.astro';
+export function getStaticPaths(){
+  return systems.filter(([,,file])=>topics[file]).map(([title,summary,file])=>({
+    params:{topic:file},props:{title,summary,file}
+  }));
+}
+const {title,summary,file}=Astro.props;
+const [first,a,second,b]=topics[file];
+---
+<Page title={title}>
+<small><a href="/crescendo/">← Engine systems</a></small>
+<h1>{title}</h1>
+<p>{summary}</p>
+<div class="columns block">
+<div><h2>{first}</h2><p>{a}</p></div>
+<div><h2>{second}</h2><p>{b}</p></div>
+</div>
+{file==='rendering' && <Materials/>}
+<a class="button" href={guide(file)}>Read the technical guide →</a>
+</Page>

@@ -1,12 +1,12 @@
 ---
-import SiteLayout from '../layouts/SiteLayout.astro';
+import Page from '../layouts/Page.astro';
+import {repo,guide} from '../data';
 ---
-<SiteLayout>
-    <header style="margin-bottom: 3rem;">
-        <h1 style="color: #d1893d; font-size: 2.5rem; margin: 0;">DOCUMENTATION</h1>
-        <p style="color: #8b949e; margin-top: 0.5rem;">CRESCENDO ENGINE TECHNICAL REFERENCE</p>
-    </header>
-    <div style="color: #c9d1d9;">
-        <p>Documentation coming soon...</p>
-    </div>
-</SiteLayout>
+<Page title="Documentation">
+<small>Crescendo Engine</small>
+<h1>Documentation</h1>
+<a class="row" href={guide('getting-started')}>Create your first project →</a>
+<a class="row" href={guide('SDK_DISTRIBUTION')}>Build from source →</a>
+<a class="row" href={repo+'/tree/main/include/crescendo'}>Public C++ headers →</a>
+<a class="row" href={guide('index')}>All guides →</a>
+</Page>

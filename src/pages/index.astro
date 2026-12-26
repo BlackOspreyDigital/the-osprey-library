@@ -1,122 +1,51 @@
 ---
-// src/pages/index.astro
-import '../styles/global.css';
----
-
-<html lang="en">
-<head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/png" href="/logo.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>The Osprey Library</title>
-</head>
-<body class="hub-body">
-    <main class="hub-container">
-        <h1 class="hub-title">THE OSPREY LIBRARY</h1>
-        <p class="hub-subtitle">Development Hub for the Crescendo Engine</p>
-
-        <div class="button-grid">
-            <a href="/crescendo/" class="hub-btn">Devlog & Tech Demos</a>
-            <a href="/docs/" class="hub-btn">Documentation</a>
-            <a href="/contribute/" class="hub-btn">Help Us Build</a>
-            <a href="/license/" class="hub-btn">License</a>
-        </div>
-
-        <a href="https://forum.theospreylibrary.com" class="forum-thumb-btn">
-            <img src="/images/forum.png" alt="Osprey Library Community Forum" />
-        </a>
-
-    </main>
-</body>
-</html>
-
-<style>
-    .hub-body {
-        background-color: #0d1117;
-        color: #c9d1d9;
-        font-family: system-ui, -apple-system, sans-serif;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        min-height: 100vh;
-        margin: 0;
-    }
-    .hub-container {
-        text-align: center;
-        max-width: 800px;
-        padding: 2rem;
-    }
-    .hub-title {
-        color: #d1893d;
-        font-size: 3.5rem;
-        margin: 0;
-        font-weight: 700;
-        letter-spacing: -0.5px;
-    }
-    .hub-subtitle {
-        color: #8b949e;
-        font-size: 1.1rem;
-        margin-top: 1rem;
-        margin-bottom: 3rem;
-    }
-    .button-grid {
-        display: flex;
-        justify-content: center;
-        gap: 1rem;
-        margin-bottom: 2.5rem;
-        flex-wrap: wrap;
-    }
-    .hub-btn {
-        background: transparent;
-        color: #c9d1d9;
-        border: 1px solid #30363d;
-        padding: 0.75rem 1.5rem;
-        border-radius: 6px;
-        text-decoration: none;
-        font-size: 0.95rem;
-        transition: background 0.2s ease, border-color 0.2s ease;
-    }
-    .hub-btn:hover {
-        background: #161b22;
-        border-color: #8b949e;
-    }
-    .ts-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.75rem;
-        background: #21262d;
-        color: #e6edf3;
-        border: 1px solid #30363d;
-        padding: 0.75rem 2rem;
-        border-radius: 6px;
-        text-decoration: none;
-        font-size: 0.95rem;
-        font-weight: 600;
-        margin-bottom: 3.5rem;
-        transition: background 0.2s ease;
-    }
-    .ts-btn:hover {
-        background: #30363d;
-    }
-    .status-dot {
-        width: 10px;
-        height: 10px;
-        background-color: #238636;
-        border-radius: 50%;
-        box-shadow: 0 0 10px rgba(35, 134, 54, 0.6);
-    }
-    .social-links {
-        display: flex;
-        justify-content: center;
-        gap: 2rem;
-    }
-    .social-links a {
-        color: #8b949e;
-        text-decoration: none;
-        font-size: 0.9rem;
-        transition: color 0.2s ease;
-    }
-    .social-links a:hover {
-        color: #d1893d;
-    }
-</style is:global>
+ import Materials from '../components/Materials.astro';
+ import Page from '../layouts/Page.astro';
+ import Capture from '../components/Capture.astro';
+ import {captures,products,systems,destination,discord} from '../data';
+ import {published} from '../library';
+ const latest=(await published()).slice(0,4);
+ const slides=captures.filter(c=>c.video||c.poster);
+ ---
+ <Page title="Crescendo Engine">
+ <section class="hero">
+ <div class="intro">
+ <small>C++17 &nbsp; / &nbsp; SDK preview</small>
+ <h1>Crescendo<br/><em>Engine</em></h1>
+ <p>Build 3D worlds in Spectra and write native gameplay in your own C++ project.</p>
+ <div class="hero-actions">
+ <a class="button" href="/sdk/">Get the SDK →</a>
+ <a href="/crescendo/">Explore the engine →</a>
+ </div>
+ </div>
+ {slides.length>0 && <div class="stage">
+ <div aria-live="polite">{slides.map((c,i)=><div class="slide" hidden={i!==0}><Capture {...c} title={String(i+1).padStart(2,'0')+' / '+(c.prototype?'Prototype':'Engine capture')+' / '+c.title}/></div>)}</div>
+ {slides.length>1 && <div class="controls"><button aria-label="Previous capture">←</button><button aria-label="Next capture">→</button></div>}
+ </div>}
+ </section>
+ {latest.length>0 && <div class="block">
+ <small>Latest development</small>
+ <div class="columns">{latest.map(({id,data})=><a class="tile" href={'/journal/'+id+'/'}>
+ {data.image && <img src={data.image} alt="" loading="lazy"/>}
+ <small>{data.category} / {data.date.toISOString().slice(0,10)}</small>
+ <h2>{data.title}</h2><p>{data.summary}</p></a>)}</div>
+ </div>}
+ <div class="heading"><h2>Explore the library</h2><a href="/showcase/">View showcase →</a></div>
+ <div class="columns block">{products.map(([name,url,text],i)=><a href={url} class="tile"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d={['M20 2L37 12V29L20 38L3 29V12Z M3 12L20 22L37 12M20 22V38M12 7L29 17V25','M2 12L20 3L38 12L20 21Z M2 20L20 29L38 20 M2 28L20 37L38 28','M13 10L3 20L13 30M27 10L37 20L27 30M24 4L16 36'][i]}/></svg><h2>{name} →</h2><p>{text}</p></a>)}</div>
+ <Materials/>
+ <small>Technology guides</small>
+ {systems.slice(1,4).map(([name,text,file])=><a href={destination(file)} class="row">{name} →<span>{text}</span></a>)}
+ <div class="heading community"><h2>Building with Crescendo?</h2><a class="button" href={discord}>Join Discord →</a></div>
+ </Page>
+ <script>
+ const slides=document.querySelectorAll<HTMLElement>('.slide');
+ let active=0;
+ document.querySelectorAll('.controls button').forEach((button,i)=>{
+   button.addEventListener('click',()=>{
+     slides[active].querySelector('video')?.pause();
+     slides[active].hidden=true;
+     active=(active+(i?1:-1)+slides.length)%slides.length;
+     slides[active].hidden=false;
+   });
+ });
+ </script>

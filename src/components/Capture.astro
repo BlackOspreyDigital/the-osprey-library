@@ -1,0 +1,8 @@
+---
+interface Props {title:string; alt:string; poster?:string; video?:string}
+const {title,poster,video,alt}=Astro.props;
+---
+<figure>
+{video ? <video controls playsinline preload="none" poster={poster} src={video} aria-label={alt}/> : poster && <img src={poster} alt={alt}/>}
+<figcaption>{title}</figcaption>
+</figure>

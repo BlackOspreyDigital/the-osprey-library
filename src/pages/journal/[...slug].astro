@@ -1,0 +1,15 @@
+---
+import Page from '../../layouts/Page.astro';
+import {published} from '../../library';
+import {render} from 'astro:content';
+export async function getStaticPaths(){
+  return (await published()).map(post=>({params:{slug:post.id},props:{post}}));
+}
+const {post}=Astro.props;
+const {Content}=await render(post);
+---
+<Page title={post.data.title}>
+<a href="/journal/">← Development journal</a>
+<small>{post.data.reference} {post.data.category}</small><h1>{post.data.title}</h1>
+<article><Content/></article>
+</Page>

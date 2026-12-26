@@ -1,0 +1,29 @@
+---
+import {repo,menus} from '../data';
+import '../style.css';
+const {title} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width"/>
+<title>{title} · The Osprey Library</title>
+<link rel="icon" href="/logo.png"/>
+</head>
+<body>
+<header>
+<a class="brand" href="/"><span class="mark"><img src="/logo.png" alt=""/></span>The Osprey Library</a>
+<nav>{menus.map(({label,links})=><details name="menu"><summary>{label}</summary><div>{links.map(([name,url])=><a href={url}>{name}</a>)}</div></details>)}<a href="/search/">Search <kbd>Ctrl K</kbd></a><a class="cta" href="/sdk/">Get SDK →</a></nav>
+</header>
+<main><slot/></main>
+<div class="columns directory">{menus.map(({label,links})=><div><small>{label}</small>{links.map(([name,url])=><a href={url}>{name}</a>)}</div>)}</div>
+<script>
+ document.addEventListener("click",event=>{if(!(event.target as Element).closest("details")) document.querySelector("details[open]")?.removeAttribute("open")});
+ document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"){const menu=document.querySelector("details[open]");menu?.removeAttribute("open");menu?.querySelector("summary")?.focus()}
+ if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){event.preventDefault();location.assign("/search/")}
+ });
+</script>
+<footer><span>Black Osprey Digital</span><a href={repo}>GitHub →</a><a href="/license/">License</a></footer>
+</body></html>

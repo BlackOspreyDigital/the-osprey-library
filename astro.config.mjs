@@ -6,6 +6,16 @@ import rehypeMermaid from 'rehype-mermaid'; // Import the new processor
 export default defineConfig({
   integrations: [mdx()],
   output: 'static',
+  redirects: {
+    '/crescendo/crescenduck': '/journal/',
+    '/crescendo/helloworld': '/journal/',
+    '/crescendo/principlebsdfexam': '/journal/',
+    '/crescendo/spatial-partition-pool': '/journal/',
+    '/crescendo/surf': '/journal/',
+    '/crescendo/first-log': '/journal/',
+    '/crescendo/second-log': '/journal/',
+    '/status': '/contribute/',
+  },
   adapter: cloudflare(),
   
   markdown: {

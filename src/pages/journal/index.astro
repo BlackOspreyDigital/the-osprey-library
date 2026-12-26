@@ -1,0 +1,13 @@
+---
+import Page from '../../layouts/Page.astro';
+import {repo} from '../../data';
+import {published} from '../../library';
+const posts=await published();
+---
+<Page title="Development journal">
+<small>Crescendo Engine</small>
+<h1>Development journal</h1>
+{posts.map(p=><a class="row" href={'/journal/'+p.id+'/'}>{p.data.reference} {p.data.title}<span>{p.data.date.toISOString().slice(0,10)}</span></a>)}
+<a class="row" href={repo+'/commits/main/'}>Commit history →</a>
+<a class="row" href={repo+'/actions'}>Build results →</a>
+</Page>

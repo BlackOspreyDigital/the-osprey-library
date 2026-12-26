@@ -1,0 +1,13 @@
+---
+import Page from '../layouts/Page.astro';
+import {guide} from '../data';
+---
+<Page title="Spectra Editor">
+<small>World authoring</small>
+<h1>Spectra Editor</h1>
+<div class="gallery"><img src="/images/Screenshot_20260524_174405.png" alt="Archived viewport with water and clouds"/><div><small>Early editor capture</small><h2>From scene to play test</h2><p>Start with a scene, inspect its materials and check the result from the player’s perspective.</p></div></div>
+<p>Import a glTF scene, adjust material presets and sculpt tiled terrain. Lay out roads and play-test the scene inside Spectra.</p>
+<a class="button" href={guide('spectra')}>Editor guide →</a>
+<a class="row" href={guide('assets')}>Prepare textures and assets →</a>
+<a class="row" href="/sdk/">Set up the SDK →</a>
+</Page>
